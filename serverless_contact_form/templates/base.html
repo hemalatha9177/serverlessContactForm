@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}🚀 Serverless Predictions{% endblock %}</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Chart.js for visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --lambda-orange: #FF9900;
+            --api-blue: #00A1F1;
+            --ses-green: #00D4AA;
+            --rds-purple: #7B42F6;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .lambda-badge {
+            background: linear-gradient(45deg, var(--lambda-orange), #FFD700);
+            color: black;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            border: none;
+        }
+        
+        .card.api-gateway {
+            border-left: 5px solid var(--api-blue);
+        }
+        
+        .card.lambda-process {
+            border-left: 5px solid var(--lambda-orange);
+        }
+        
+        .card.ses-email {
+            border-left: 5px solid var(--ses-green);
+        }
+        
+        .card.database {
+            border-left: 5px solid var(--rds-purple);
+        }
+        
+        .btn-lambda {
+            background: linear-gradient(45deg, var(--lambda-orange), #FFD700);
+            color: black;
+            font-weight: bold;
+            border: none;
+        }
+        
+        .btn-lambda:hover {
+            background: linear-gradient(45deg, #FFD700, var(--lambda-orange));
+            color: black;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 153, 0, 0.4);
+        }
+        
+        .prediction-type-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin: 2px;
+        }
+        
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .status-pending { background-color: #ffc107; color: black; }
+        .status-processing { background-color: #17a2b8; color: white; }
+        .status-completed { background-color: #28a745; color: white; }
+        .status-failed { background-color: #dc3545; color: white; }
+        
+        .email-sent-badge {
+            background-color: var(--ses-green);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        
+        .architecture-diagram {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .architecture-step {
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .architecture-step i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .step-arrow {
+            font-size: 2rem;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .prediction-example {
+            background: #f8f9fa;
+            border-left: 4px solid var(--lambda-orange);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            transition: transform 0.3s;
+        }
+        
+        .prediction-example:hover {
+            transform: translateX(5px);
+            background: #e9ecef;
+        }
+        
+        .result-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .visualization-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .email-preview {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .quick-predict-card {
+            background: linear-gradient(135deg, #00D4AA 0%, #00A1F1 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .step-arrow {
+                transform: rotate(90deg);
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'dashboard' %}">
+                <span class="lambda-badge">λ</span>
+                Serverless Predictions
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'dashboard' %}">
+                                <i class="fas fa-tachometer-alt"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'predict' %}">
+                                <i class="fas fa-rocket"></i> New Prediction
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'quick_predict' %}">
+                                <i class="fas fa-bolt"></i> Quick Predict
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'history' %}">
+                                <i class="fas fa-history"></i> History
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user"></i> {{ user.username }}
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#"><i class="fas fa-envelope"></i> {{ user.email }}</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'login' %}">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'register' %}">
+                                <i class="fas fa-user-plus"></i> Register
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messages -->
+    <div class="container mt-3">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <!-- Main Content -->
+    <main class="container my-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><span class="lambda-badge">λ</span> Serverless Predictions</h5>
+                    <p class="mb-0">Simulating AWS Serverless Architecture with Django</p>
+                    <small class="text-muted">API Gateway → Lambda → SES → RDS</small>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="architecture-diagram d-inline-block">
+                        <div class="d-flex align-items-center">
+                            <div class="architecture-step">
+                                <i class="fas fa-door-open text-primary"></i>
+                                <div>API Gateway</div>
+                            </div>
+                            <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+                            <div class="architecture-step">
+                                <i class="fas fa-bolt text-warning"></i>
+                                <div>Lambda</div>
+                            </div>
+                            <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+                            <div class="architecture-step">
+                                <i class="fas fa-envelope text-success"></i>
+                                <div>SES</div>
+                            </div>
+                            <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+                            <div class="architecture-step">
+                                <i class="fas fa-database text-purple"></i>
+                                <div>RDS</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="text-center">
+                <small>Mansoor Vali&copy; 2024 Serverless Predictions | Django + MySQL + Simulated AWS Services</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Auto-detect prediction type from text
+        function autoDetectType() {
+            const text = document.getElementById('message-input').value.toLowerCase();
+            const typeSelect = document.getElementById('prediction-type');
+            
+            if (!text || typeSelect.value !== '') return;
+            
+            const detectionMap = {
+                'sales': ['sales', 'revenue', 'profit', 'quarter'],
+                'weather': ['weather', 'temperature', 'forecast', 'rain'],
+                'stock': ['stock', 'market', 'investment', 'share'],
+                'sentiment': ['sentiment', 'opinion', 'review', 'feedback'],
+                'price': ['price', 'cost', 'estimate', 'value'],
+                'demand': ['demand', 'supply', 'inventory', 'order'],
+                'health': ['health', 'risk', 'medical', 'doctor'],
+                'loan': ['loan', 'credit', 'mortgage', 'approval']
+            };
+            
+            for (const [type, keywords] of Object.entries(detectionMap)) {
+                if (keywords.some(keyword => text.includes(keyword))) {
+                    // Find option with this value
+                    for (let i = 0; i < typeSelect.options.length; i++) {
+                        if (typeSelect.options[i].value === type) {
+                            typeSelect.selectedIndex = i;
+                            break;
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+        
+        // Update placeholder based on selected prediction type
+        function updatePlaceholder() {
+            const typeSelect = document.getElementById('prediction-type');
+            const messageInput = document.getElementById('message-input');
+            const subjectInput = document.getElementById('subject-input');
+            
+            const placeholders = {
+                'sales': 'Enter sales data... Example: "Last 3 months sales: $100K, $120K, $115K. Predict next quarter."',
+                'weather': 'Enter location and date... Example: "What will be the weather in London next week?"',
+                'stock': 'Enter stock details... Example: "Predict AAPL stock price for next month. Current: $175"',
+                'sentiment': 'Enter text to analyze... Example: "The product quality is excellent but delivery was slow"',
+                'price': 'Enter item features... Example: "3 bedroom house, 2000 sqft, good condition, suburban area"',
+                'demand': 'Enter product details... Example: "Historical demand: 100, 120, 115 units. Predict next month"',
+                'health': 'Enter health information... Example: "Age 35, non-smoker, active lifestyle, family history of diabetes"',
+                'loan': 'Enter financial details... Example: "Income $5000/month, loan amount $20000, good credit score"'
+            };
+            
+            const subjectPlaceholders = {
+                'sales': 'Sales Prediction Request',
+                'weather': 'Weather Forecast Request',
+                'stock': 'Stock Prediction Request',
+                'sentiment': 'Sentiment Analysis Request',
+                'price': 'Price Estimation Request',
+                'demand': 'Demand Forecasting Request',
+                'health': 'Health Risk Assessment',
+                'loan': 'Loan Approval Prediction'
+            };
+            
+            if (typeSelect.value in placeholders) {
+                messageInput.placeholder = placeholders[typeSelect.value];
+                subjectInput.placeholder = subjectPlaceholders[typeSelect.value] + '...';
+            } else {
+                messageInput.placeholder = 'Describe what you want to predict...';
+                subjectInput.placeholder = 'Brief subject of your prediction request';
+            }
+        }
+        
+        // Initialize tooltips
+        document.addEventListener('DOMContentLoaded', function() {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+            
+            // Auto-update placeholders on page load
+            updatePlaceholder();
+        });
+    </script>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Register - Serverless Predictions{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card api-gateway">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-user-plus"></i> User Registration</h4>
+                <small class="text-muted">Create account to access prediction services</small>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-lambda">
+                            <i class="fas fa-rocket"></i> Register & Launch
+                        </button>
+                    </div>
+                </form>
+                <div class="mt-3 text-center">
+                    <p class="mb-2">Already have an account?</p>
+                    <a href="{% url 'login' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-sign-in-alt"></i> Login to Existing Account
+                    </a>
+                </div>
+            </div>
+            <div class="card-footer text-muted">
+                <small><i class="fas fa-database"></i> User data stored in MySQL (simulating AWS RDS)</small>
+            </div>
+        </div>
+        
+        <div class="card mt-3 lambda-process">
+            <div class="card-body">
+                <h6><i class="fas fa-star"></i> Features You'll Get</h6>
+                <ul class="mb-0">
+                    <li>Unlimited predictions with Lambda functions</li>
+                    <li>Email notifications via simulated SES</li>
+                    <li>Prediction history tracking</li>
+                    <li>Visual analytics and charts</li>
+                    <li>Multiple prediction types</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

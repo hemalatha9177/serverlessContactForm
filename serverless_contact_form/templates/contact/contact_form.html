@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}New Prediction - Serverless Predictions{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <!-- Prediction Form -->
+        <div class="card api-gateway">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-door-open"></i> API Gateway - Submit Prediction Request</h4>
+                <small class="text-muted">This form simulates submitting to AWS API Gateway</small>
+            </div>
+            <div class="card-body">
+                <form method="post" id="prediction-form">
+                    {% csrf_token %}
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            {{ form.name|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.email|as_crispy_field }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.prediction_type|as_crispy_field }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.subject|as_crispy_field }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.message|as_crispy_field }}
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>How it works:</strong> Your request will be processed by a Lambda function 
+                        and results will be sent to your email via SES.
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button type="reset" class="btn btn-secondary">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                        <button type="submit" class="btn btn-lambda">
+                            <i class="fas fa-bolt"></i> Invoke Lambda Function
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-muted">
+                <small>
+                    <i class="fas fa-sync-alt"></i> This will trigger: API Gateway → Lambda Function → SES Email → RDS Storage
+                </small>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <!-- Lambda Function Info -->
+        <div class="card lambda-process mb-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-bolt"></i> Lambda Function Details</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <h6><i class="fas fa-microchip"></i> Configuration</h6>
+                    <ul class="list-unstyled">
+                        <li><small>Memory: 512MB</small></li>
+                        <li><small>Timeout: 30 seconds</small></li>
+                        <li><small>Runtime: Python 3.12</small></li>
+                        <li><small>Trigger: API Gateway</small></li>
+                    </ul>
+                </div>
+                
+                <div class="mb-3">
+                    <h6><i class="fas fa-envelope"></i> Email Service (SES)</h6>
+                    <ul class="list-unstyled">
+                        <li><small>From: lambda-predictions@serverless.com</small></li>
+                        <li><small>To: {{ user_email }}</small></li>
+                        <li><small>Format: HTML & Plain Text</small></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h6><i class="fas fa-database"></i> Database (RDS)</h6>
+                    <ul class="list-unstyled">
+                        <li><small>Engine: MySQL 8.0</small></li>
+                        <li><small>Storage: Predictions & Logs</small></li>
+                        <li><small>Backup: Automated</small></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Prediction Examples -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-lightbulb"></i> Prediction Examples</h5>
+            </div>
+            <div class="card-body">
+                {% for example in prediction_examples %}
+                <div class="prediction-example mb-3">
+                    <h6>{{ example.type }}</h6>
+                    <p class="mb-1"><small>{{ example.example }}</small></p>
+                    <code class="text-muted"><small>{{ example.input_template }}</small></code>
+                </div>
+                {% endfor %}
+                
+                <div class="alert alert-warning">
+                    <i class="fas fa-lightbulb"></i>
+                    <strong>Tip:</strong> The more details you provide, the better the prediction!
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Initialize auto-detection
+    document.getElementById('message-input').addEventListener('input', autoDetectType);
+    document.getElementById('prediction-type').addEventListener('change', updatePlaceholder);
+    
+    // Form submission animation
+    document.getElementById('prediction-form').addEventListener('submit', function(e) {
+        const submitBtn = this.querySelector('button[type="submit"]');
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+        submitBtn.disabled = true;
+        
+        // Show processing animation
+        const processingDiv = document.createElement('div');
+        processingDiv.className = 'alert alert-info mt-3';
+        processingDiv.innerHTML = `
+            <i class="fas fa-sync-alt fa-spin"></i>
+            <strong>Lambda Function Invoked:</strong> Processing your prediction request...
+            <div class="progress mt-2">
+                <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 100%"></div>
+            </div>
+        `;
+        this.appendChild(processingDiv);
+    });
+</script>
+{% endblock %}

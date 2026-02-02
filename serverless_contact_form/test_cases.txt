@@ -1,0 +1,247 @@
+# ============================================
+# 40 TEST CASES FOR SERVERLESS CONTACT FORM
+# ============================================
+
+# SALES PREDICTION TEST CASES (1-10)
+1. Sales Prediction - Basic
+Name: John Smith
+Email: john@example.com
+Subject: Q3 Sales Forecast
+Message: Predict sales for next quarter. Last 3 months: $50000, $55000, $52000
+
+2. Sales Prediction - High Growth
+Name: Sarah Johnson
+Email: sarah@techcorp.com
+Subject: Annual Sales Projection
+Message: Our sales were $200000 last year, expecting 25% growth. Predict next year.
+
+3. Sales Prediction - Multiple Data Points
+Name: Robert Chen
+Email: robert@retailchain.com
+Subject: Store Performance Prediction
+Message: Monthly sales: Jan $40K, Feb $45K, Mar $42K, Apr $48K, May $50K. Predict June.
+
+4. Sales Prediction - Seasonal Business
+Name: Maria Garcia
+Email: maria@holidaygifts.com
+Subject: Holiday Season Sales
+Message: Christmas season coming. Last year December: $150K. Predict this December.
+
+5. Sales Prediction - New Product Launch
+Name: David Wilson
+Email: david@startup.io
+Subject: New Product Sales Forecast
+Message: Launching new product. Market research suggests $30K first month. Predict 6 months.
+
+6. Sales Prediction - Declining Trend
+Name: Lisa Brown
+Email: lisa@manufacturing.com
+Subject: Worried About Sales Drop
+Message: Sales dropping: Q1 $100K, Q2 $90K, Q3 $85K. Predict Q4.
+
+7. Sales Prediction - With Competition
+Name: Michael Taylor
+Email: michael@fashionbrand.com
+Subject: Impact of New Competitor
+Message: New competitor entered market. Our sales: $80K, $75K, $70K. Predict next.
+
+8. Sales Prediction - Expansion Plans
+Name: Jennifer Lee
+Email: jennifer@expansion.com
+Subject: Sales After Expansion
+Message: Opening 3 new stores. Current: $200K/month. Predict after expansion.
+
+9. Sales Prediction - Economic Factors
+Name: Thomas Clark
+Email: thomas@investment.com
+Subject: Sales During Recession
+Message: Economy slowing. Sales: $120K, $115K, $110K. Predict next quarter.
+
+10. Sales Prediction - Marketing Campaign
+Name: Amanda White
+Email: amanda@marketing.com
+Subject: Sales After Campaign
+Message: Running $20K ad campaign. Current sales $50K. Predict impact.
+
+# WEATHER FORECAST TEST CASES (11-20)
+11. Weather Forecast - Basic
+Name: James Miller
+Email: james@travel.com
+Subject: Tokyo Weather Next Week
+Message: Traveling to Tokyo next week. Need weather forecast.
+
+12. Weather Forecast - Specific Dates
+Name: Emily Davis
+Email: emily@wedding.com
+Subject: Wedding Day Weather
+Message: Getting married in Paris on June 15. Weather forecast please.
+
+13. Weather Forecast - Multiple Cities
+Name: Daniel Martinez
+Email: daniel@business.com
+Subject: Europe Trip Weather
+Message: Visiting London, Paris, Berlin next month. Weather forecast.
+
+14. Weather Forecast - Outdoor Event
+Name: Sophia Anderson
+Email: sophia@events.com
+Subject: Outdoor Concert Weather
+Message: Hosting outdoor concert in New York on July 20. Weather prediction.
+
+15. Weather Forecast - Agriculture
+Name: William Thomas
+Email: william@farm.com
+Subject: Farming Weather Forecast
+Message: Planting season in Delhi. Need 2-week weather forecast.
+
+16. Weather Forecast - Disaster Preparedness
+Name: Olivia Jackson
+Email: olivia@disaster.com
+Subject: Hurricane Season Forecast
+Message: Florida hurricane season starting. Predict storm chances.
+
+17. Weather Forecast - Shipping Company
+Name: Benjamin Harris
+Email: benjamin@shipping.com
+Subject: Shipping Route Weather
+Message: Ships going through Pacific. Need 10-day weather forecast.
+
+18. Weather Forecast - Sports Event
+Name: Ava Martin
+Email: ava@sports.com
+Subject: Cricket Match Weather
+Message: International match in Sydney. Weather forecast for match day.
+
+19. Weather Forecast - Construction
+Name: Ethan Thompson
+Email: ethan@construction.com
+Subject: Construction Site Weather
+Message: Building project in Dubai. Need monthly weather forecast.
+
+20. Weather Forecast - Tourism
+Name: Isabella Garcia
+Email: isabella@tourism.com
+Subject: Peak Season Weather
+Message: Tourist season in Bali. Predict weather for December.
+
+# STOCK PREDICTION TEST CASES (21-30)
+21. Stock Prediction - Tech Company
+Name: Mason Robinson
+Email: mason@investor.com
+Subject: AAPL Stock Prediction
+Message: Apple stock currently $175. Predict price in 30 days.
+
+22. Stock Prediction - Market Volatility
+Name: Mia Clark
+Email: mia@trader.com
+Subject: GOOGL During Earnings
+Message: Google earnings coming. Current $140. Predict post-earnings.
+
+23. Stock Prediction - New IPO
+Name: Logan Rodriguez
+Email: logan@venture.com
+Subject: New Tech IPO Prediction
+Message: Tech company IPO at $50. Predict 3-month performance.
+
+24. Stock Prediction - Dividend Stock
+Name: Chloe Lewis
+Email: chloe@retirement.com
+Subject: Stable Stock Prediction
+Message: Looking at MSFT for dividends. Current $330. Predict stability.
+
+25. Stock Prediction - Market Crash
+Name: Jacob Walker
+Email: jacob@hedgefund.com
+Subject: Market Correction Prediction
+Message: Market seems overvalued. Predict correction timing and extent.
+
+26. Stock Prediction - Sector Analysis
+Name: Grace Hall
+Email: grace@analyst.com
+Subject: Tech Sector Prediction
+Message: Tech stocks down 10%. Predict recovery timeline.
+
+27. Stock Prediction - Company Merger
+Name: Ryan Allen
+Email: ryan@merger.com
+Subject: Merger Impact Prediction
+Message: Two companies merging. Predict stock performance post-merger.
+
+28. Stock Prediction - International Stock
+Name: Zoe Young
+Email: zoe@global.com
+Subject: Tesla China Performance
+Message: Tesla expanding in China. Predict TSLA stock impact.
+
+29. Stock Prediction - Oil Company
+Name: Nathan King
+Email: nathan@energy.com
+Subject: Oil Stock Prediction
+Message: Oil prices rising. Predict ExxonMobil stock performance.
+
+30. Stock Prediction - Pharma Company
+Name: Lily Wright
+Email: lily@pharma.com
+Subject: Drug Approval Impact
+Message: Pharma company getting FDA approval. Predict stock jump.
+
+# SENTIMENT ANALYSIS TEST CASES (31-40)
+31. Sentiment Analysis - Product Review
+Name: Carter Scott
+Email: carter@reviews.com
+Subject: Customer Feedback Analysis
+Message: "The laptop is amazing! Battery lasts all day, but it's a bit expensive."
+
+32. Sentiment Analysis - Social Media
+Name: Riley Green
+Email: riley@social.com
+Subject: Twitter Sentiment Analysis
+Message: "Just tried the new restaurant. Food was delicious, service was slow."
+
+33. Sentiment Analysis - Employee Feedback
+Name: Aubrey Adams
+Email: aubrey@hr.com
+Subject: Employee Survey Analysis
+Message: "Management is supportive, but salary could be better."
+
+34. Sentiment Analysis - Political Speech
+Name: Jack Nelson
+Email: jack@politics.com
+Subject: Debate Sentiment Analysis
+Message: "The candidate's speech was inspiring but lacked concrete plans."
+
+35. Sentiment Analysis - Movie Review
+Name: Nora Baker
+Email: nora@movies.com
+Subject: Film Review Analysis
+Message: "Acting was superb, plot was predictable, cinematography excellent."
+
+36. Sentiment Analysis - Hotel Review
+Name: Luke Carter
+Email: luke@travel.com
+Subject: Hotel Review Sentiment
+Message: "Room was clean and comfortable, but breakfast options were limited."
+
+37. Sentiment Analysis - Product Complaint
+Name: Hannah Mitchell
+Email: hannah@support.com
+Subject: Complaint Analysis
+Message: "Product arrived damaged. Customer service was helpful but shipping took too long."
+
+38. Sentiment Analysis - App Review
+Name: Dylan Perez
+Email: dylan@apps.com
+Subject: App Store Reviews
+Message: "App crashes frequently, but features are really useful when it works."
+
+39. Sentiment Analysis - Restaurant Review
+Name: Violet Roberts
+Email: violet@food.com
+Subject: Restaurant Feedback
+Message: "Ambiance was perfect, food was mediocre, drinks were overpriced."
+
+40. Sentiment Analysis - Service Feedback
+Name: Julian Turner
+Email: julian@service.com
+Subject: Service Quality Analysis
+Message: "Technician arrived on time, fixed the issue quickly, but charged extra."

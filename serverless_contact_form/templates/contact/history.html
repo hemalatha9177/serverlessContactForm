@@ -1,0 +1,190 @@
+{% extends 'base.html' %}
+
+{% block title %}Prediction History - Serverless Predictions{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h2 class="card-title">
+                    <i class="fas fa-history"></i> Prediction History
+                </h2>
+                <p class="card-text mb-0">
+                    View all your past predictions, filter by type, and track your prediction history.
+                </p>
+            </div>
+            <div class="col-md-4 text-end">
+                <div class="btn-group">
+                    <a href="{% url 'predict' %}" class="btn btn-lambda">
+                        <i class="fas fa-rocket"></i> New Prediction
+                    </a>
+                    <a href="{% url 'quick_predict' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-bolt"></i> Quick Predict
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">{{ total_count }}</h5>
+                <p class="card-text">Total Predictions</p>
+            </div>
+        </div>
+    </div>
+    {% for type, count in type_counts.items %}
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">{{ count }}</h5>
+                <p class="card-text">{{ type }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Filter Bar -->
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h6 class="mb-0">Filter Predictions:</h6>
+            </div>
+            <div class="col-md-6">
+                <div class="d-flex gap-2">
+                    <a href="{% url 'history' %}" 
+                       class="btn btn-sm {% if not selected_type %}btn-primary{% else %}btn-outline-primary{% endif %}">
+                        All Types
+                    </a>
+                    {% for type, display in ContactMessage.PREDICTION_TYPES %}
+                    <a href="{% url 'history' %}?type={{ type }}" 
+                       class="btn btn-sm {% if selected_type == type %}btn-primary{% else %}btn-outline-primary{% endif %}">
+                        {{ display }}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Predictions Table -->
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">All Predictions</h5>
+    </div>
+    <div class="card-body">
+        {% if predictions %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Subject</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Email Sent</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for prediction in predictions %}
+                    <tr>
+                        <td>{{ prediction.id }}</td>
+                        <td>{{ prediction.subject|truncatechars:50 }}</td>
+                        <td>
+                            <span class="prediction-type-badge">
+                                {{ prediction.get_prediction_type_display|default:"General" }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="status-badge status-{{ prediction.status }}">
+                                {{ prediction.status|title }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if prediction.email_sent %}
+                            <span class="badge bg-success">
+                                <i class="fas fa-check"></i> Sent
+                            </span>
+                            {% else %}
+                            <span class="badge bg-warning">
+                                <i class="fas fa-clock"></i> Pending
+                            </span>
+                            {% endif %}
+                        </td>
+                        <td>{{ prediction.created_at|date:"M d, Y" }}</td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <a href="{% url 'results' prediction.id %}" 
+                                   class="btn btn-outline-info" title="View Results">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                {% if not prediction.email_sent %}
+                                <a href="{% url 'resend_email' prediction.id %}" 
+                                   class="btn btn-outline-success" title="Resend Email">
+                                    <i class="fas fa-paper-plane"></i>
+                                </a>
+                                {% endif %}
+                                <form method="post" action="{% url 'delete_prediction' prediction.id %}" 
+                                      class="d-inline" onsubmit="return confirm('Delete this prediction?')">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-outline-danger" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Pagination -->
+        {% if predictions.has_other_pages %}
+        <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
+                {% if predictions.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ predictions.previous_page_number }}">Previous</a>
+                </li>
+                {% endif %}
+                
+                {% for i in predictions.paginator.page_range %}
+                <li class="page-item {% if predictions.number == i %}active{% endif %}">
+                    <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+                </li>
+                {% endfor %}
+                
+                {% if predictions.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ predictions.next_page_number }}">Next</a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+        
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+            <h5>No predictions found</h5>
+            <p class="text-muted">You haven't made any predictions yet.</p>
+            <a href="{% url 'predict' %}" class="btn btn-lambda">
+                <i class="fas fa-rocket"></i> Make Your First Prediction
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}q

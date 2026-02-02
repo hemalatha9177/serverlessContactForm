@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Quick Predict - Serverless Predictions{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <!-- Quick Predict Card -->
+        <div class="quick-predict-card">
+            <h2 class="text-center mb-4">
+                <i class="fas fa-bolt"></i> Quick Prediction
+            </h2>
+            <p class="text-center mb-4">
+                Get instant predictions without filling out the full form. 
+                Results will be sent to your registered email: <strong>{{ user.email }}</strong>
+            </p>
+        </div>
+        
+        <!-- Quick Predict Form -->
+        <div class="card lambda-process">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-bolt"></i> Quick Prediction Form</h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        {{ form.prediction_type|as_crispy_field }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.query|as_crispy_field }}
+                    </div>
+                    
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <strong>Note:</strong> Quick predictions use default settings. 
+                        For more control, use the <a href="{% url 'predict' %}">full prediction form</a>.
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'predict' %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Full Form
+                        </a>
+                        <button type="submit" class="btn btn-lambda">
+                            <i class="fas fa-bolt"></i> Quick Predict
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Examples -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-lightbulb"></i> Quick Examples</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6>📈 Sales</h6>
+                                <p class="mb-2"><small>"Predict Q4 sales based on $100K, $120K, $115K"</small></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6>🌤️ Weather</h6>
+                                <p class="mb-2"><small>"Weather in Tokyo next week for travel"</small></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6>💹 Stock</h6>
+                                <p class="mb-2"><small>"Predict AAPL stock price next month"</small></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6>😊 Sentiment</h6>
+                                <p class="mb-2"><small>"Analyze: The service was excellent but expensive"</small></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Auto-update placeholder based on selected type
+    document.getElementById('id_prediction_type').addEventListener('change', function() {
+        const queryField = document.getElementById('id_query');
+        const placeholders = {
+            'sales': 'Enter sales data... Example: "Predict Q4 sales: Last 3 months $100K, $120K, $115K"',
+            'weather': 'Enter location... Example: "Weather in London next week"',
+            'stock': 'Enter stock info... Example: "Predict AAPL price, current $175"',
+            'sentiment': 'Enter text... Example: "Product is great but delivery slow"',
+            'price': 'Enter item details... Example: "3 bedroom house, 2000 sqft"',
+            'demand': 'Enter demand data... Example: "Predict next month demand, last 3: 100, 120, 115"',
+            'health': 'Enter health info... Example: "Age 35, non-smoker, active"',
+            'loan': 'Enter loan details... Example: "Income $5000/month, loan $20000"'
+        };
+        
+        if (this.value in placeholders) {
+            queryField.placeholder = placeholders[this.value];
+        }
+    });
+    
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('id_prediction_type').dispatchEvent(new Event('change'));
+    });
+</script>
+{% endblock %}

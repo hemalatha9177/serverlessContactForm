@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Login - Serverless Predictions{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card api-gateway">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-door-open"></i> API Gateway Login</h4>
+                <small class="text-muted">Authenticate to access Lambda functions</small>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-lambda">
+                            <i class="fas fa-sign-in-alt"></i> Login to Dashboard
+                        </button>
+                    </div>
+                </form>
+                <div class="mt-3 text-center">
+                    <p class="mb-2">Don't have an account?</p>
+                    <a href="{% url 'register' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-user-plus"></i> Register New Account
+                    </a>
+                </div>
+            </div>
+            <div class="card-footer text-muted">
+                <small><i class="fas fa-info-circle"></i> Simulating AWS Cognito authentication</small>
+            </div>
+        </div>
+        
+        <div class="card mt-3 lambda-process">
+            <div class="card-body">
+                <h6><i class="fas fa-lightbulb"></i> Demo Credentials</h6>
+                <small class="text-muted">
+                    For testing, you can use:<br>
+                    • Username: demo<br>
+                    • Password: demodemo123<br>
+                    Or register a new account
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

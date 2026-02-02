@@ -1,0 +1,21 @@
+# AWS CONFIGURATION FOR STUDENTS
+# ===============================
+
+# STEP 1: Set these environment variables on your server:
+
+# AWS RDS Database (get from RDS console):
+export AWS_RDS_HOST=your-database.abc123.us-east-1.rds.amazonaws.com
+export AWS_RDS_DB_NAME=serverless_db
+export AWS_RDS_USER=admin
+export AWS_RDS_PASSWORD=yourpassword
+export AWS_RDS_PORT=3306
+
+# AWS SES Email (get from SES console):
+export AWS_SES_USER=AKIAIOSFODNN7EXAMPLE
+export AWS_SES_PASS=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+export AWS_SES_FROM=verified-email@example.com
+
+# STEP 2: Run your Django app normally
+python manage.py runserver
+
+# The app will automatically use AWS services!

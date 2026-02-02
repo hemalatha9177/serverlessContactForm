@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Lambda Prediction Results</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f7fa;
+        }
+        
+        .email-container {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px 10px 0 0;
+            margin: -30px -30px 30px -30px;
+        }
+        
+        .lambda-badge {
+            background: linear-gradient(45deg, #FF9900, #FFD700);
+            color: black;
+            font-weight: bold;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .results-card {
+            background: #f8f9fa;
+            border-left: 5px solid #FF9900;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .insight-box {
+            background: #e8f4fd;
+            border: 1px solid #b6d7ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 5px;
+        }
+        
+        .status-success {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #FF9900, #FFD700);
+            color: black;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .architecture {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .step {
+            display: inline-block;
+            margin: 0 10px;
+            text-align: center;
+        }
+        
+        .step-icon {
+            font-size: 1.5rem;
+            color: #667eea;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #f2f2f2;
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            
+            .email-container {
+                padding: 15px;
+            }
+            
+            .header {
+                margin: -15px -15px 20px -15px;
+                padding: 15px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="lambda-badge">λ</div>
+            <h1>Serverless Prediction Results</h1>
+            <p>Your Lambda function has completed processing</p>
+        </div>
+        
+        <!-- Greeting -->
+        <h2>Hello {{ message.name }},</h2>
+        <p>Your prediction request has been successfully processed by our serverless Lambda function.</p>
+        
+        <!-- Quick Stats -->
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-value">{{ prediction_type }}</div>
+                <div>Prediction Type</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">{{ timestamp|date:"H:i:s" }}</div>
+                <div>Processed At</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">✅</div>
+                <div>Status</div>
+            </div>
+        </div>
+        
+        <!-- Architecture Flow -->
+        <div class="architecture">
+            <div class="step">
+                <div class="step-icon">📡</div>
+                <div>API Gateway</div>
+            </div>
+            <div class="step">→</div>
+            <div class="step">
+                <div class="step-icon">⚡</div>
+                <div>Lambda</div>
+            </div>
+            <div class="step">→</div>
+            <div class="step">
+                <div class="step-icon">📧</div>
+                <div>SES Email</div>
+            </div>
+            <div class="step">→</div>
+            <div class="step">
+                <div class="step-icon">💾</div>
+                <div>RDS Storage</div>
+            </div>
+        </div>
+        
+        <!-- Results -->
+        <div class="results-card">
+            <h3>📊 Prediction Results</h3>
+            <p><strong>Request:</strong> {{ message.subject }}</p>
+            
+            {% if results %}
+                {% if message.prediction_type == 'sales' %}
+                <p><strong>Predicted Sales:</strong> ${{ results.predicted_sales|floatformat:2 }}</p>
+                <p><strong>Growth Rate:</strong> {{ results.growth_rate_percent|floatformat:2 }}%</p>
+                <p><strong>Confidence:</strong> {{ results.confidence_score|floatformat:1 }}%</p>
+                
+                {% elif message.prediction_type == 'weather' %}
+                <p><strong>Location:</strong> {{ results.location }}</p>
+                <p><strong>Current:</strong> {{ results.current_weather.temperature }}°C, {{ results.current_weather.condition }}</p>
+                
+                {% elif message.prediction_type == 'stock' %}
+                <p><strong>Stock:</strong> {{ results.stock_symbol }}</p>
+                <p><strong>Current Price:</strong> ${{ results.current_price|floatformat:2 }}</p>
+                <p><strong>Predicted Price:</strong> ${{ results.predicted_price|floatformat:2 }}</p>
+                <p><strong>Recommendation:</strong> {{ results.recommendation }}</p>
+                
+                {% elif message.prediction_type == 'sentiment' %}
+                <p><strong>Sentiment:</strong> {{ results.overall_sentiment }} {{ results.sentiment_emoji }}</p>
+                <p><strong>Polarity Score:</strong> {{ results.polarity_score|floatformat:3 }}</p>
+                
+                {% elif message.prediction_type == 'price' %}
+                <p><strong>Estimated Price:</strong> ${{ results.estimated_price|floatformat:2 }}</p>
+                <p><strong>Price Range:</strong> ${{ results.price_range.0|floatformat:2 }} - ${{ results.price_range.1|floatformat:2 }}</p>
+                
+                {% elif message.prediction_type == 'demand' %}
+                <p><strong>Forecasted Demand:</strong> {{ results.forecasted_demand|floatformat:0 }} units</p>
+                <p><strong>Time Period:</strong> {{ results.time_period }}</p>
+                
+                {% elif message.prediction_type == 'health' %}
+                <p><strong>Risk Level:</strong> {{ results.risk_level }}</p>
+                <p><strong>Risk Score:</strong> {{ results.risk_score|floatformat:2 }}</p>
+                
+                {% elif message.prediction_type == 'loan' %}
+                <p><strong>Approval Probability:</strong> {{ results.approval_probability }}%</p>
+                <p><strong>Decision:</strong> {{ results.decision_outlook }}</p>
+                
+                {% else %}
+                <p>Custom prediction analysis completed successfully.</p>
+                {% endif %}
+            {% endif %}
+        </div>
+        
+        <!-- Key Insights -->
+        {% if results.key_insights %}
+        <div class="insight-box">
+            <h4>💡 Key Insights</h4>
+            <ul>
+                {% for insight in results.key_insights %}
+                <li>{{ insight }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+        
+        <!-- Recommendations -->
+        {% if results.recommendation %}
+        <div class="insight-box">
+            <h4>🎯 Recommendations</h4>
+            <p>{{ results.recommendation }}</p>
+        </div>
+        {% endif %}
+        
+        <!-- CTA Button -->
+        <div style="text-align: center;">
+            <a href="http://localhost:8000/results/{{ message.id }}/" class="cta-button">
+                🔗 View Full Results in Dashboard
+            </a>
+        </div>
+        
+        <!-- Lambda Execution Details -->
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0;">
+            <h4>⚡ Lambda Execution Details</h4>
+            <table>
+                <tr>
+                    <td><strong>Function Name:</strong></td>
+                    <td>predict-{{ message.prediction_type }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Memory Allocated:</strong></td>
+                    <td>512MB</td>
+                </tr>
+                <tr>
+                    <td><strong>Execution Time:</strong></td>
+                    <td>{{ response_data.execution_time_ms|default:"N/A" }}ms</td>
+                </tr>
+                <tr>
+                    <td><strong>Request ID:</strong></td>
+                    <td>{{ message.id }}</td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>
+                <strong>🚀 Serverless Predictions</strong><br>
+                Automated prediction system powered by simulated AWS Lambda functions
+            </p>
+            <p>
+                This is an automated email. Please do not reply directly to this message.<br>
+                For support, visit our dashboard or contact the administrator.
+            </p>
+            <p style="font-size: 0.8rem; color: #999;">
+                Email ID: {{ message.id }} | Processed: {{ timestamp|date:"Y-m-d H:i:s" }}<br>
+                Simulating AWS SES email delivery
+            </p>
+        </div>
+    </div>
+</body>
+</html>

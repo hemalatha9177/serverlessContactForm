@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Serverless Predictions{% endblock %}
+
+{% block content %}
+<!-- Welcome Banner -->
+<div class="card text-white bg-gradient mb-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="card-body">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h2 class="card-title">👋 Welcome, {{ user.username }}!</h2>
+                <p class="card-text">
+                    Your serverless prediction dashboard is ready. Submit prediction requests, 
+                    view results, and receive automated emails.
+                </p>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'predict' %}" class="btn btn-light">
+                        <i class="fas fa-rocket"></i> New Prediction
+                    </a>
+                    <a href="{% url 'quick_predict' %}" class="btn btn-outline-light">
+                        <i class="fas fa-bolt"></i> Quick Predict
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-4 text-end">
+                <span class="lambda-badge" style="font-size: 3rem;">λ</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Architecture Flow -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="fas fa-sitemap"></i> Serverless Architecture Flow</h5>
+    </div>
+    <div class="card-body">
+        <div class="architecture-diagram">
+            <div class="row align-items-center text-center">
+                <div class="col-md-3 architecture-step">
+                    <div class="mb-2"><i class="fas fa-door-open fa-2x text-primary"></i></div>
+                    <h6>API Gateway</h6>
+                    <small>Your prediction request</small>
+                </div>
+                <div class="col-md-1 step-arrow"><i class="fas fa-arrow-right fa-2x"></i></div>
+                <div class="col-md-3 architecture-step">
+                    <div class="mb-2"><i class="fas fa-bolt fa-2x text-warning"></i></div>
+                    <h6>Lambda Function</h6>
+                    <small>AI prediction processing</small>
+                </div>
+                <div class="col-md-1 step-arrow"><i class="fas fa-arrow-right fa-2x"></i></div>
+                <div class="col-md-2 architecture-step">
+                    <div class="mb-2"><i class="fas fa-envelope fa-2x text-success"></i></div>
+                    <h6>SES Email</h6>
+                    <small>Results sent to email</small>
+                </div>
+                <div class="col-md-1 step-arrow"><i class="fas fa-arrow-right fa-2x"></i></div>
+                <div class="col-md-2 architecture-step">
+                    <div class="mb-2"><i class="fas fa-database fa-2x text-purple"></i></div>
+                    <h6>RDS Database</h6>
+                    <small>Store results</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body text-center">
+                <h6 class="card-title">Total Predictions</h6>
+                <h2>{{ total_predictions }}</h2>
+                <small>All time predictions</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body text-center">
+                <h6 class="card-title">Completed</h6>
+                <h2>{{ completed_predictions }}</h2>
+                <small>Successfully processed</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body text-center">
+                <h6 class="card-title">Emails Sent</h6>
+                <h2>{{ emails_sent }}</h2>
+                <small>Via simulated SES</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body text-center">
+                <h6 class="card-title">Ready</h6>
+                <a href="{% url 'predict' %}" class="btn btn-light">New Prediction</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Prediction Types Statistics -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-chart-pie"></i> Prediction Types</h5>
+            </div>
+            <div class="card-body">
+                {% if type_stats %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Count</th>
+                                    <th>Percentage</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for type, count in type_stats.items %}
+                                <tr>
+                                    <td>{{ type }}</td>
+                                    <td>{{ count }}</td>
+                                    <td>
+                                        <div class="progress" style="height: 10px;">
+                                            <div class="progress-bar" 
+                                                 style="width: {{ count|floatformat:0 }}%"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-center text-muted">No predictions yet. <a href="{% url 'predict' %}">Create your first prediction!</a></p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-history"></i> Recent Predictions</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_predictions %}
+                    <div class="list-group">
+                        {% for prediction in recent_predictions %}
+                        <a href="{% url 'results' prediction.id %}" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">{{ prediction.subject|truncatechars:40 }}</h6>
+                                <small class="text-muted">{{ prediction.created_at|timesince }} ago</small>
+                            </div>
+                            <p class="mb-1">
+                                <span class="prediction-type-badge" style="background-color: #f8f9fa;">
+                                    {{ prediction.get_prediction_type_display|default:"General" }}
+                                </span>
+                                <span class="status-badge status-{{ prediction.status }}">
+                                    {{ prediction.status|title }}
+                                </span>
+                                {% if prediction.email_sent %}
+                                <span class="email-sent-badge">
+                                    <i class="fas fa-check"></i> Email Sent
+                                </span>
+                                {% endif %}
+                            </p>
+                        </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-center text-muted">No recent predictions. <a href="{% url 'predict' %}">Start predicting!</a></p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="fas fa-bolt"></i> Quick Actions</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <a href="{% url 'predict' %}" class="card text-center h-100 text-decoration-none">
+                    <div class="card-body">
+                        <i class="fas fa-rocket fa-3x text-primary mb-3"></i>
+                        <h5>New Prediction</h5>
+                        <p class="text-muted">Full prediction form with all options</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 mb-3">
+                <a href="{% url 'quick_predict' %}" class="card text-center h-100 text-decoration-none">
+                    <div class="card-body">
+                        <i class="fas fa-bolt fa-3x text-warning mb-3"></i>
+                        <h5>Quick Predict</h5>
+                        <p class="text-muted">Fast prediction without details</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 mb-3">
+                <a href="{% url 'history' %}" class="card text-center h-100 text-decoration-none">
+                    <div class="card-body">
+                        <i class="fas fa-history fa-3x text-success mb-3"></i>
+                        <h5>View History</h5>
+                        <p class="text-muted">All your past predictions</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
